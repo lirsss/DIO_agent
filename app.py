@@ -1,6 +1,6 @@
 ﻿import sqlite3
 
-# Exemplo simples de login vulneravel a SQL Injection para teste de laboratorio
+# Exemplo simples de login corrigido com consulta parametrizada
 
 def fazer_login(usuario, senha):
     conexao = sqlite3.connect(":memory:")
@@ -8,9 +8,9 @@ def fazer_login(usuario, senha):
     cursor.execute("CREATE TABLE usuarios (nome TEXT, senha TEXT)")
     cursor.execute("INSERT INTO usuarios VALUES ('admin', '123456')")
 
-    # Montando a query direto com o texto digitado
-    query = f"SELECT * FROM usuarios WHERE nome = '{usuario}' AND senha = '{senha}'"
-    cursor.execute(query)
+    # Usando consulta parametrizada para evitar SQL Injection
+    query = "SELECT * FROM usuarios WHERE nome = ? AND senha = ?"
+    cursor.execute(query, (usuario, senha))
     resultado = cursor.fetchone()
     conexao.close()
     return resultado is not None
