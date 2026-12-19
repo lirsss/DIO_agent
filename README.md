@@ -140,3 +140,25 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
 
 Bons estudos, e vem com a gente. 🚀
+
+## Evolucao para Mentor de Ciberseguranca
+
+Adaptei o DIO Agent para atuar como um mentor de ciberseguranca que nao sai dando resposta pronta antes de entender o ambiente. A ideia e fazer o agente perguntar o contexto primeiro, avaliar o risco e orientar a correcao de forma segura.
+
+## Arquivos criados e alterados
+
+- `skills/vulnerability-analysis/SKILL.md`: roteiro que o agente segue para analisar falhas passo a passo.
+- `skills/vulnerability-analysis/README.md`: explicacao simples da skill.
+- `agent/knowledge/security-basics.md`: anotacoes basicas sobre vulnerabilidade, ameaca, risco, triade CID e boas praticas.
+- `agent/persona.md`: adicao do perfil de mentor de ciberseguranca.
+- `AGENTS.md`: registro da skill na tabela principal.
+- `app.py`: exemplo de laboratorio com login em SQLite que comecou vulneravel a SQL Injection e depois foi corrigido com consulta parametrizada.
+
+## Melhoria escolhida
+
+Padronizei o formato da analise para o agente sempre classificar o problema usando impacto, probabilidade e severidade, facilitando comparar diferentes cenarios.
+
+## Como rodar
+
+1. Abra o terminal na pasta do projeto.
+2. Execute o `hermes` nessa mesma pasta para ele carregar os arquivos do agente.
